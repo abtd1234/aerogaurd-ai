@@ -71,5 +71,18 @@
   <p>Offline-First Aviation Monitoring Prototype</p>
 </footer>
 <script src="app.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => {
+        console.log("AeroGuard Offline Mode Ready");
+      })
+      .catch(error => {
+        console.error("Service Worker Error:", error);
+      });
+  });
+}
+</script>
 </body>
 </html>
