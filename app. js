@@ -1,133 +1,157 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+let currentLanguage = "en";
+
+// Language switching
+function changeLanguage() {
+  currentLanguage =
+    currentLanguage === "en" ? "am" : "en";
+
+  document.querySelectorAll(".en").forEach(el => {
+    el.classList.toggle(
+      "hidden",
+      currentLanguage !== "en"
+    );
+  });
+
+  document.querySelectorAll(".am").forEach(el => {
+    el.classList.toggle(
+      "hidden",
+      currentLanguage !== "am"
+    );
+  });
 }
 
-body {
-  font-family: Arial, sans-serif;
-  background: #eef3f8;
-  color: #172b40;
-  line-height: 1.6;
+// Navigation
+function showSection(sectionId) {
+  document.querySelectorAll(".section").forEach(section => {
+    section.classList.add("hidden");
+  });
+
+  document.getElementById(sectionId)
+    .classList.remove("hidden");
 }
 
-header {
-  background: #102b46;
-  color: white;
-  text-align: center;
-  padding: 30px 15px;
-}
+// Create record display areas
+function createRecordArea(sectionId, areaId) {
+  const section = document.getElementById(sectionId);
 
-header h1 {
-  font-size: 32px;
-  margin-bottom: 10px;
-}
+  let area = document.getElementById(areaId);
 
-header button {
-  margin-top: 15px;
-}
-
-nav {
-  background: #183e60;
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 15px;
-}
-
-button {
-  background: #1685c5;
-  color: white;
-  border: none;
-  padding: 11px 18px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 15px;
-}
-
-button:hover {
-  background: #0d659b;
-}
-
-main {
-  max-width: 1100px;
-  margin: 25px auto;
-  padding: 15px;
-}
-
-.section {
-  background: white;
-  padding: 25px;
-  border-radius: 10px;
-  box-shadow: 0 3px 12px #00000012;
-  margin-bottom: 20px;
-}
-
-h2 {
-  color: #123b70;
-  margin-bottom: 20px;
-}
-
-.dashboard-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 18px;
-}
-
-.card {
-  background: #e7f2fa;
-  padding: 22px;
-  border-left: 5px solid #1685c5;
-  border-radius: 8px;
-}
-
-.card h3 {
-  color: #123b70;
-  margin-bottom: 10px;
-}
-
-input,
-textarea {
-  display: block;
-  width: 100%;
-  padding: 13px;
-  margin: 12px 0;
-  border: 1px solid #b8c7d6;
-  border-radius: 6px;
-  font-size: 15px;
-}
-
-textarea {
-  min-height: 120px;
-}
-
-.hidden {
-  display: none !important;
-}
-
-footer {
-  background: #102b46;
-  color: white;
-  text-align: center;
-  padding: 20px;
-  margin-top: 30px;
-}
-
-@media (max-width: 600px) {
-  header h1 {
-    font-size: 25px;
+  if (!area) {
+    area = document.createElement("div");
+    area.id = areaId;
+    section.appendChild(area);
   }
 
-  nav {
-    flex-direction: column;
-  }
-
-  nav button {
-    width: 100%;
-  }
-
-  .section {
-    padding: 16px;
-  }
+  return area;
 }
+
+// Save flight information
+function saveRecord() {
+  const number = document
+    .getElementById("flightNumber").value.trim();
+
+  const status = document
+    .getElementById("flightStatus").value.trim();
+
+  if (!number || !status) {
+    alert("Please enter flight number and status.");
+    return;
+  }
+
+  const flights = JSON.parse(
+    localStorage.getItem("aeroguard_flights") || "[]"
+  );
+
+  flights.push({
+    number: number,
+    status: status,
+    date: new Date().toLocaleString()
+  });
+
+  localStorage.setItem(
+    "aeroguard_flights",
+    JSON.stringify(flights)
+  );
+
+  alert("Flight record saved successfully.");
+
+  document.getElementById("flightNumber").value = "";
+  document.getElementById("flightStatus").value = "";
+
+  displayFlights();
+}
+
+// Display saved flights
+function displayFlights() {
+  const area = createRecordArea("flights", "flightRecords");
+
+  const flights = JSON.parse(
+    localStorage.getItem("aeroguard_flights") || "[]"
+  );
+
+  area.innerHTML = "<h3>Saved Flight Records</h3>";
+
+  flights.forEach(flight => {
+    const item = document.createElement("p");
+    item.textContent =
+      flight.number + " - " + flight.status +
+      " (" + flight.date + ")";
+    area.appendChild(item);
+  });
+}
+
+// Save technical fault
+function saveFault() {
+  const description = document
+    .getElementById("faultDescription").value.trim();
+
+  if (!description) {
+    alert("Please enter fault description.");
+    return;
+  }
+
+  const faults = JSON.parse(
+    localStorage.getItem("aeroguard_faults") || "[]"
+  );
+
+  faults.push({
+    description: description,
+    date: new Date().toLocaleString()
+  });
+
+  localStorage.setItem(
+    "aeroguard_faults",
+    JSON.stringify(faults)
+  );
+
+  alert("Technical fault record saved.");
+
+  document.getElementById("faultDescription").value = "";
+
+  displayFaults();
+}
+
+// Display saved faults
+function displayFaults() {
+  const area = createRecordArea("faults", "faultRecords");
+
+  const faults = JSON.parse(
+    localStorage.getItem("aeroguard_faults") || "[]"
+  );
+
+  area.innerHTML = "<h3>Saved Technical Faults</h3>";
+
+  faults.forEach(fault => {
+    const item = document.createElement("p");
+    item.textContent =
+      fault.description + " (" + fault.date + ")";
+    area.appendChild(item);
+  });
+}
+
+// Load saved information
+document.addEventListener("DOMContentLoaded", function() {
+  displayFlights();
+  displayFaults();
+});
+
