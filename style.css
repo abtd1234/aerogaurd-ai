@@ -153,3 +153,35 @@ footer {
 .section.hidden {
   display: none !important;
 }
+/* AeroGuard Responsive Dashboard */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+
+.dashboard-grid .card {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  min-width: 0;
+}
+
+.card {
+  border-radius: 14px;
+  padding: 22px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+}
