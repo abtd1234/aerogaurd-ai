@@ -131,26 +131,13 @@ footer {
     padding: 16px;
   }
 }
-.hidden {
-  display: none;
-}
+/* Section Navigation */
 .section {
   display: block;
 }
 
-.section.hidden {
-  display: none !important;
-}
-
+.section.hidden,
 .hidden {
-  display: none !important;
-}
-/* Section navigation */
-.section {
-  display: block;
-}
-
-.section.hidden {
   display: none !important;
 }
 /* AeroGuard Responsive Dashboard */
