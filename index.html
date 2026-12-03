@@ -59,8 +59,37 @@
   <button onclick="saveFault()">Save Fault</button>
 </section>
 <section id="weather" class="section hidden">
-  <h2>Weather Monitoring</h2>
-  <p>Weather information and monitoring module.</p>
+  <h2 class="en">Weather Monitoring</h2>
+  <h2 class="am hidden">የአየር ሁኔታ ክትትል</h2>
+
+  <div class="dashboard-grid">
+
+    <div class="card">
+      <h3>Temperature</h3>
+      <p>-- °C</p>
+    </div>
+
+    <div class="card">
+      <h3>Wind Speed</h3>
+      <p>-- km/h</p>
+    </div>
+
+    <div class="card">
+      <h3>Visibility</h3>
+      <p>-- km</p>
+    </div>
+
+    <div class="card">
+      <h3>Weather Condition</h3>
+      <p>Not available</p>
+    </div>
+
+  </div>
+
+  <div class="card">
+    <h3>Weather Alert</h3>
+    <p>No live weather data connected.</p>
+  </div>
 </section>
 <section id="safety" class="section hidden">
   <h2>Airport Safety</h2>
