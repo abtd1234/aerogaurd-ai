@@ -22,16 +22,16 @@ function changeLanguage() {
 
 // Navigation
 function showSection(sectionId) {
-  const sections = document.querySelectorAll(".section");
-
-  sections.forEach(section => {
-    section.classList.add("hidden");
+  document.querySelectorAll(".section").forEach(section => {
+    section.style.display = "none";
   });
 
   const target = document.getElementById(sectionId);
 
   if (target) {
-    target.classList.remove("hidden");
+    target.style.display = "block";
+  } else {
+    console.log("Section not found:", sectionId);
   }
 }
 
