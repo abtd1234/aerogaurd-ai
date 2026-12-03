@@ -22,6 +22,7 @@ function changeLanguage() {
 
 // Navigation
 function showSection(sectionId) {
+console.log("Navigation button clicked:", sectionId);
   document.querySelectorAll(".section").forEach(section => {
     section.style.display = "none";
   });
