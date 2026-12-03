@@ -22,13 +22,22 @@ function changeLanguage() {
 
 // Navigation
 function showSection(sectionId) {
-  document.querySelectorAll(".section").forEach(section => {
+  const sections = document.querySelectorAll(".section");
+
+  sections.forEach(section => {
     section.classList.add("hidden");
   });
 
-  document.getElementById(sectionId)
-    .classList.remove("hidden");
+  const target = document.getElementById(sectionId);
+
+  if (target) {
+    target.classList.remove("hidden");
+  }
 }
+
+document.addEventListener("DOMContentLoaded", function() {
+  showSection("dashboard");
+});
 
 // Create record display areas
 function createRecordArea(sectionId, areaId) {
