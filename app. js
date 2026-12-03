@@ -22,15 +22,15 @@ function changeLanguage() {
 
 // Navigation
 function showSection(sectionId) {
-  console.log("Navigation button clicked:", sectionId);
-
   document.querySelectorAll(".section").forEach(section => {
+    section.classList.add("hidden");
     section.style.display = "none";
   });
 
   const target = document.getElementById(sectionId);
 
   if (target) {
+    target.classList.remove("hidden");
     target.style.display = "block";
     window.scrollTo(0, 0);
   } else {
