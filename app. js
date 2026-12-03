@@ -167,3 +167,19 @@ document.addEventListener("DOMContentLoaded", function() {
 document.addEventListener("DOMContentLoaded", function() {
   showSection("dashboard");
 });
+// Navigation System
+function showSection(sectionId) {
+
+  // Hide all sections
+  document.querySelectorAll(".section").forEach(section => {
+    section.classList.add("hidden");
+  });
+
+  // Show selected section
+  const selectedSection = document.getElementById(sectionId);
+
+  if (selectedSection) {
+    selectedSection.classList.remove("hidden");
+    window.scrollTo(0, 0);
+  }
+}
