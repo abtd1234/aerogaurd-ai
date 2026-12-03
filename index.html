@@ -72,10 +72,33 @@
   <div id="flightRecords" class="card"></div>
 </section>
 <section id="faults" class="section hidden">
-  <h2>Aircraft Technical Faults</h2>
-  <textarea id="faultDescription"
-    placeholder="Describe technical fault"></textarea>
-  <button onclick="saveFault()">Save Fault</button>
+  <h2 class="en">Aircraft Technical Fault Reporting</h2>
+  <h2 class="am hidden">የአውሮፕላን ቴክኒካዊ ችግር ሪፖርት</h2>
+
+  <div class="card">
+    <h3>Fault Information</h3>
+
+    <label>Aircraft / Equipment ID</label>
+    <input id="equipmentId" placeholder="Enter equipment ID">
+
+    <label>Fault Category</label>
+    <select id="faultCategory">
+      <option value="">Select category</option>
+      <option value="Mechanical">Mechanical</option>
+      <option value="Electrical">Electrical</option>
+      <option value="Hydraulic">Hydraulic</option>
+      <option value="Avionics">Avionics</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <label>Fault Description</label>
+    <textarea id="faultDescription"
+      placeholder="Describe the technical fault"></textarea>
+
+    <button onclick="saveFault()">Save Fault Report</button>
+  </div>
+
+  <div id="faultRecords" class="card"></div>
 </section>
 <section id="weather" class="section hidden">
   <h2 class="en">Weather Monitoring</h2>
