@@ -145,3 +145,15 @@ footer {
 .hidden {
   display: none !important;
 }
+/* Section navigation */
+.section {
+  display: block;
+}
+
+.section.hidden {
+  display: none !important;
+}
+
+.hidden {
+  display: none !important;
+}
