@@ -134,3 +134,14 @@ footer {
 .hidden {
   display: none;
 }
+.section {
+  display: block;
+}
+
+.section.hidden {
+  display: none !important;
+}
+
+.hidden {
+  display: none !important;
+}
