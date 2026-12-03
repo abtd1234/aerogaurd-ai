@@ -22,7 +22,8 @@ function changeLanguage() {
 
 // Navigation
 function showSection(sectionId) {
-console.log("Navigation button clicked:", sectionId);
+  console.log("Navigation button clicked:", sectionId);
+
   document.querySelectorAll(".section").forEach(section => {
     section.style.display = "none";
   });
@@ -31,6 +32,7 @@ console.log("Navigation button clicked:", sectionId);
 
   if (target) {
     target.style.display = "block";
+    window.scrollTo(0, 0);
   } else {
     console.log("Section not found:", sectionId);
   }
