@@ -101,7 +101,18 @@ function displayFlights() {
     localStorage.getItem("aeroguard_flights") || "[]"
   );
 
-  area.innerHTML = "<h3>Saved Flight Records</h3>";
+  area.innerHTML = `
+    <h3 class="en">Saved Flight Records</h3>
+    <h3 class="am hidden">የተመዘገቡ የበረራ መረጃዎች</h3>
+  `;
+
+  if (flights.length === 0) {
+    area.innerHTML += `
+      <p class="en">No flight records available.</p>
+      <p class="am hidden">ምንም የተመዘገበ በረራ የለም።</p>
+    `;
+    return;
+  }
 
   flights.forEach(flight => {
     const item = document.createElement("p");
@@ -111,7 +122,6 @@ function displayFlights() {
     area.appendChild(item);
   });
 }
-
 // Save technical fault
 function saveFault() {
   const description = document
