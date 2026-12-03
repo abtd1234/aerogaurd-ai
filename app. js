@@ -148,10 +148,12 @@ function displayFaults() {
     area.appendChild(item);
   });
 }
-
 // Load saved information
 document.addEventListener("DOMContentLoaded", function() {
   displayFlights();
   displayFaults();
 });
-
+// Show Dashboard when the website opens
+document.addEventListener("DOMContentLoaded", function() {
+  showSection("dashboard");
+});
