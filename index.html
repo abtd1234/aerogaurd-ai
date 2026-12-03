@@ -47,10 +47,29 @@
   </div>
 </section>
 <section id="flights" class="section hidden">
-  <h2>Flight Monitoring</h2>
-  <input id="flightNumber" placeholder="Flight Number">
-  <input id="flightStatus" placeholder="Flight Status">
-  <button onclick="saveRecord()">Save Flight</button>
+  <h2 class="en">Flight Monitoring</h2>
+  <h2 class="am hidden">የበረራ ክትትል</h2>
+
+  <div class="card">
+    <h3>Flight Information</h3>
+
+    <label>Flight Number</label>
+    <input id="flightNumber" placeholder="Example: ET 302">
+
+    <label>Flight Status</label>
+    <select id="flightStatus">
+      <option value="">Select Status</option>
+      <option value="Scheduled">Scheduled</option>
+      <option value="Boarding">Boarding</option>
+      <option value="Departed">Departed</option>
+      <option value="Arrived">Arrived</option>
+      <option value="Cancelled">Cancelled</option>
+    </select>
+
+    <button onclick="saveRecord()">Save Flight</button>
+  </div>
+
+  <div id="flightRecords" class="card"></div>
 </section>
 <section id="faults" class="section hidden">
   <h2>Aircraft Technical Faults</h2>
