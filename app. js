@@ -20,6 +20,14 @@ function changeLanguage() {
   });
 }
 
+  document.querySelectorAll(".am").forEach(el => {
+    el.classList.toggle(
+      "hidden",
+      currentLanguage !== "am"
+    );
+  });
+}
+
 // Navigation
 function showSection(sectionId) {
   document.querySelectorAll(".section").forEach(section => {
