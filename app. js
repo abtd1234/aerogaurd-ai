@@ -30,15 +30,28 @@ function changeLanguage() {
 
 // NAVIGATION
 function showSection(sectionId) {
-  document.querySelectorAll(".section").forEach(section => {
+  const sections = document.querySelectorAll(".section");
+
+  sections.forEach(section => {
     section.classList.add("hidden");
   });
 
   const target = document.getElementById(sectionId);
 
-  if (target) {
-    target.classList.remove("hidden");
+  if (!target) {
+    console.error("Section not found:", sectionId);
+    alert("Section not found: " + sectionId);
+    return;
   }
+
+  target.classList.remove("hidden");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+  console.log("Navigation successful:", sectionId);
 }
 
 // DISPLAY RECORDS
