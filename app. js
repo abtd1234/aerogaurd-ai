@@ -158,3 +158,16 @@ document.addEventListener("DOMContentLoaded", function() {
   displayRecords("weather", "weatherRecords");
   displayRecords("safety", "safetyRecords");
 });
+// REGISTER SERVICE WORKER
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker
+      .register("./service-worker.js")
+      .then(function() {
+        console.log("Offline support is ready.");
+      })
+      .catch(function(error) {
+        console.log("Service Worker error:", error);
+      });
+  });
+}
