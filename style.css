@@ -89,7 +89,9 @@ body {
   margin-bottom: 25px;
   box-shadow: 0 4px 15px rgba(0,0,0,0.07);
 }
-
+.section.hidden {
+  display: none !important;
+}
 .section h2 {
   font-size: 30px;
   margin-bottom: 25px;
