@@ -1,4 +1,4 @@
-const CACHE_NAME = "aeroguard-ai-v1";
+const CACHE_NAME = "aeroguard-v1";
 
 const FILES_TO_CACHE = [
   "./",
@@ -8,7 +8,6 @@ const FILES_TO_CACHE = [
   "./manifest.json"
 ];
 
-// Install
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => {
@@ -19,7 +18,6 @@ self.addEventListener("install", event => {
   self.skipWaiting();
 });
 
-// Activate
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys().then(keys => {
@@ -34,33 +32,12 @@ self.addEventListener("activate", event => {
   self.clients.claim();
 });
 
-// Fetch
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
 
   event.respondWith(
     caches.match(event.request).then(cachedResponse => {
-      if (cachedResponse) {
-        return cachedResponse;
-      }
-
-      return fetch(event.request).then(response => {
-        if (
-          response &&
-          response.status === 200 &&
-          response.type === "basic"
-        ) {
-          const copy = response.clone();
-
-          caches.open(CACHE_NAME).then(cache => {
-            cache.put(event.request, copy);
-          });
-        }
-
-        return response;
-      }).catch(() => {
-        return caches.match("./index.html");
-      });
+      return cachedResponse || fetch(event.request);
     })
   );
 });
