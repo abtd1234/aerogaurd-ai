@@ -1,201 +1,209 @@
 <!DOCTYPE html>
 <html lang="en">
-<head> 
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <meta name="theme-color" content="#102b46">
   <meta name="description" content="AeroGuard AI Aviation Monitoring System">
+
   <title>AeroGuard AI</title>
+
   <link rel="stylesheet" href="style.css">
-<link rel="manifest" href="manifest.json">
+  <link rel="manifest" href="manifest.json">
 </head>
+
 <body>
-<header>
+
+<header class="header">
   <h1>AeroGuard AI</h1>
+
   <p class="en">Intelligent Aviation Monitoring System</p>
   <p class="am hidden">ዘመናዊ የአቪዬሽን ክትትል ስርዓት</p>
-  <button onclick="changeLanguage()">አማርኛ / English</button>
+
+  <button id="languageBtn" onclick="changeLanguage()">
+    አማርኛ / English
+  </button>
 </header>
-<nav>
-  <button onclick="showSection('dashboard')">Dashboard</button>
-  <button onclick="showSection('flights')">Flights</button>
-  <button onclick="showSection('faults')">Technical Faults</button>
-  <button onclick="showSection('weather')">Weather</button>
-  <button onclick="showSection('safety')">Safety</button>
+
+<nav class="navigation">
+
+  <button onclick="showSection('dashboard')">
+    <span class="en">Dashboard</span>
+    <span class="am hidden">ዳሽቦርድ</span>
+  </button>
+
+  <button onclick="showSection('flights')">
+    <span class="en">Flights</span>
+    <span class="am hidden">በረራዎች</span>
+  </button>
+
+  <button onclick="showSection('faults')">
+    <span class="en">Technical Faults</span>
+    <span class="am hidden">ቴክኒካዊ ችግሮች</span>
+  </button>
+
+  <button onclick="showSection('weather')">
+    <span class="en">Weather</span>
+    <span class="am hidden">የአየር ሁኔታ</span>
+  </button>
+
+  <button onclick="showSection('safety')">
+    <span class="en">Safety</span>
+    <span class="am hidden">ደህንነት</span>
+  </button>
+
 </nav>
-<main>
-<section id="dashboard" class="section">
-  <h2 class="en">Aviation Dashboard</h2>
-  <h2 class="am hidden">የአቪዬሽን ዳሽቦርድ</h2>
-  <div class="dashboard-grid">
-    <div class="card">
-    <h3 class="en">Flight Monitoring</h3>
-    <h3 class="am hidden">የበረራ ክትትል</h3>
-    <p class="en">Monitor flight information and status.</p>
-    <p class="am hidden">የበረራ መረጃንና ሁኔታን ይከታተሉ።</p>
-  </div>
 
-  <div class="card">
-    <h3 class="en">Technical Faults</h3>
-    <h3 class="am hidden">ቴክኒካዊ ችግሮች</h3>
-    <p class="en">Record and review technical fault reports.</p>
-    <p class="am hidden">የቴክኒክ ችግር ሪፖርቶችን ይመዝግቡ።</p>
-  </div>
+<main class="container">
 
-  <div class="card">
-    <h3 class="en">Weather Monitoring</h3>
-    <h3 class="am hidden">የአየር ሁኔታ ክትትል</h3>
-    <p class="en">Review weather information and alerts.</p>
-    <p class="am hidden">የአየር ሁኔታ መረጃን ይመልከቱ።</p>
-  </div>
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="section">
 
-  <div class="card">
-    <h3 class="en">Airport Safety</h3>
-    <h3 class="am hidden">የማረፊያ ደህንነት</h3>
-    <p class="en">Review airport safety reports.</p>
-    <p class="am hidden">የማረፊያ ደህንነት ሪፖርቶችን ይመልከቱ።</p>  
-  </div>
- </div>   
-</section>
-<section id="flights" class="section hidden">
-  <h2 class="en">Flight Monitoring</h2>
-  <h2 class="am hidden">የበረራ ክትትል</h2>
+    <h2 class="en">Aviation Dashboard</h2>
+    <h2 class="am hidden">የአቪዬሽን ዳሽቦርድ</h2>
 
-  <div class="card">
-<h3 class="en">Flight Information</h3>
-<h3 class="am hidden">የበረራ መረጃ</h3>    
-    <label class="en">Flight Number</label>
-<label class="am hidden">የበረራ ቁጥር</label>
-<input id="flightNumber" placeholder="Example: ET 302">  
-<label class="en">Flight Status</label>
-<label class="am hidden">የበረራ ሁኔታ</label>
-<select id="flightStatus">
-  <option value="">Select Status / ሁኔታ ይምረጡ</option>
-  <option value="Scheduled">Scheduled / በመርሃ ግብር የተያዘ</option>
-  <option value="Boarding">Boarding / ተሳፋሪዎች እየገቡ ነው</option>
-  <option value="Departed">Departed / ተነስቷል</option>
-  <option value="Arrived">Arrived / ደርሷል</option>
-  <option value="Cancelled">Cancelled / ተሰርዟል</option>
-</select>
-    /ooardopooptipooptilDvaDeepepartpDeioppoptiouvalCCCCectuttonclickveRecordpanlassenveghtspananssam hidden">በረራውን መዝግብ</span>
-</button>
-  </div>
+    <div class="dashboard-grid">
 
-  <div id="flightRecords" class="card"></div>
-</section>
-<section id="faults" class="section hidden">
-  <h2 class="en">Aircraft Technical Fault Reporting</h2>
-  <h2 class="am hidden">የአውሮፕላን ቴክኒካዊ ችግር ሪፖርት</h2>
+      <div class="card">
+        <h3 class="en">Flight Monitoring</h3>
+        <h3 class="am hidden">የበረራ ክትትል</h3>
+        <p class="en">Monitor flight information and status.</p>
+        <p class="am hidden">የበረራ መረጃንና ሁኔታን ይከታተሉ።</p>
+        <button onclick="showSection('flights')">Open</button>
+      </div>
 
-  <div class="card">
-    <h3>Fault Information</h3>
+      <div class="card">
+        <h3 class="en">Technical Faults</h3>
+        <h3 class="am hidden">ቴክኒካዊ ችግሮች</h3>
+        <p class="en">Record technical fault reports.</p>
+        <p class="am hidden">የቴክኒክ ችግሮችን ይመዝግቡ።</p>
+        <button onclick="showSection('faults')">Open</button>
+      </div>
 
-    <label>Aircraft / Equipment ID</label>
-    <input id="equipmentId" placeholder="Enter equipment ID">
+      <div class="card">
+        <h3 class="en">Weather Monitoring</h3>
+        <h3 class="am hidden">የአየር ሁኔታ ክትትል</h3>
+        <p class="en">Review weather information.</p>
+        <p class="am hidden">የአየር ሁኔታ መረጃን ይመልከቱ።</p>
+        <button onclick="showSection('weather')">Open</button>
+      </div>
 
-    <label>Fault Category</label>
-    <select id="faultCategory">
-      <option value="">Select category</option>
-      <option value="Mechanical">Mechanical</option>
-      <option value="Electrical">Electrical</option>
-      <option value="Hydraulic">Hydraulic</option>
-      <option value="Avionics">Avionics</option>
-      <option value="Other">Other</option>
-    </select>
+      <div class="card">
+        <h3 class="en">Airport Safety</h3>
+        <h3 class="am hidden">የአየር ማረፊያ ደህንነት</h3>
+        <p class="en">Review airport safety reports.</p>
+        <p class="am hidden">የአየር ማረፊያ ደህንነትን ይመልከቱ።</p>
+        <button onclick="showSection('safety')">Open</button>
+      </div>
 
-    <label>Fault Description</label>
-    <textarea id="faultDescription"
-      placeholder="Describe the technical fault"></textarea>
-
-    <button onclick="saveFault()">Save Fault Report</button>
-  </div>
-
-  <div id="faultRecords" class="card"></div>
-</section>
-<section id="weather" class="section hidden">
-  <h2 class="en">Weather Monitoring</h2>
-  <h2 class="am hidden">የአየር ሁኔታ ክትትል</h2>
-
-  <div class="dashboard-grid">
-
-    <div class="card">
-      <h3>Temperature</h3>
-      <p>-- °C</p>
     </div>
+  </section>
+
+  <!-- FLIGHTS -->
+  <section id="flights" class="section hidden">
+
+    <h2 class="en">Flight Monitoring</h2>
+    <h2 class="am hidden">የበረራ ክትትል</h2>
 
     <div class="card">
-      <h3>Wind Speed</h3>
-      <p>-- km/h</p>
+      <h3 class="en">Flight Information</h3>
+      <h3 class="am hidden">የበረራ መረጃ</h3>
+
+      <form id="flightForm">
+
+        <label for="flightNumber">Flight Number / የበረራ ቁጥር</label>
+        <input id="flightNumber" required placeholder="Example: ET 302">
+
+        <label for="flightStatus">Flight Status / የበረራ ሁኔታ</label>
+        <select id="flightStatus" required>
+          <option value="">Select Status / ሁኔታ ይምረጡ</option>
+          <option>Scheduled / በመርሃ ግብር የተያዘ</option>
+          <option>Boarding / ተሳፋሪዎች እየገቡ ነው</option>
+          <option>Departed / ተነስቷል</option>
+          <option>Arrived / ደርሷል</option>
+          <option>Cancelled / ተሰርዟል</option>
+        </select>
+
+        <button type="submit">Save Flight / መዝግብ</button>
+
+      </form>
+
+      <div id="flightRecords"></div>
     </div>
+  </section>
+
+  <!-- TECHNICAL FAULTS -->
+  <section id="faults" class="section hidden">
+
+    <h2 class="en">Technical Faults</h2>
+    <h2 class="am hidden">ቴክኒካዊ ችግሮች</h2>
 
     <div class="card">
-      <h3>Visibility</h3>
-      <p>-- km</p>
+
+      <form id="faultForm">
+
+        <label>Aircraft / አውሮፕላን</label>
+        <input id="aircraftName" required placeholder="Aircraft name">
+
+        <label>Fault Description / የችግሩ መግለጫ</label>
+        <textarea id="faultDescription" required></textarea>
+
+        <button type="submit">Save Report / ሪፖርት መዝግብ</button>
+
+      </form>
+
+      <div id="faultRecords"></div>
     </div>
+  </section>
+
+  <!-- WEATHER -->
+  <section id="weather" class="section hidden">
+
+    <h2 class="en">Weather Monitoring</h2>
+    <h2 class="am hidden">የአየር ሁኔታ ክትትል</h2>
 
     <div class="card">
-      <h3>Weather Condition</h3>
-      <p>Not available</p>
+
+      <label>Airport / አየር ማረፊያ</label>
+      <input id="weatherAirport" placeholder="Airport name">
+
+      <label>Weather Information / የአየር ሁኔታ መረጃ</label>
+      <textarea id="weatherDescription"></textarea>
+
+      <button onclick="saveWeather()">Save Weather / መዝግብ</button>
+
+      <div id="weatherRecords"></div>
+
     </div>
+  </section>
 
-  </div>
+  <!-- SAFETY -->
+  <section id="safety" class="section hidden">
 
-  <div class="card">
-    <h3>Weather Alert</h3>
-    <p>No live weather data connected.</p>
-  </div>
-</section>
-<section id="safety" class="section hidden">
-  <h2 class="en">Airport Safety Monitoring</h2>
-  <h2 class="am hidden">የአየር ማረፊያ ደህንነት ክትትል</h2>
-
-  <div class="dashboard-grid">
+    <h2 class="en">Airport Safety</h2>
+    <h2 class="am hidden">የአየር ማረፊያ ደህንነት</h2>
 
     <div class="card">
-      <h3>Runway Safety</h3>
-      <p>Runway inspection status: Not checked</p>
+
+      <label>Safety Report / የደህንነት ሪፖርት</label>
+      <textarea id="safetyDescription"></textarea>
+
+      <button onclick="saveSafety()">Save Report / ሪፖርት መዝግብ</button>
+
+      <div id="safetyRecords"></div>
+
     </div>
+  </section>
 
-    <div class="card">
-      <h3>Emergency Readiness</h3>
-      <p>Emergency readiness: Not verified</p>
-    </div>
-
-    <div class="card">
-      <h3>Bird Hazard</h3>
-      <p>Bird hazard report: No data</p>
-    </div>
-
-    <div class="card">
-      <h3>Safety Inspection</h3>
-      <p>Inspection status: Pending</p>
-    </div>
-
-  </div>
-
-  <div class="card">
-    <h3>Safety Notice</h3>
-    <p>All safety information requires verification by authorized airport personnel.</p>
-  </div>
-</section>
 </main>
+
 <footer>
-  <p>AeroGuard AI © 2026</p>
-  <p>Offline-First Aviation Monitoring Prototype</p>
+  <p>AeroGuard AI | Aviation Monitoring Prototype</p>
+  <p>Educational demonstration only — not an operational aviation safety system.</p>
 </footer>
+
 <script src="app.js"></script>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .then(() => {
-        console.log("AeroGuard Offline Mode Ready");
-      })
-      .catch(error => {
-        console.error("Service Worker Error:", error);
-      });
-  });
-}
-</script> 
+
 </body>
 </html>
