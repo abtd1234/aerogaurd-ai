@@ -1,205 +1,160 @@
+/* =====================================
+   AeroGuard AI - Application JavaScript
+===================================== */
+
 let currentLanguage = "en";
 
-// Language switching
+// Storage helper
+function saveData(key, data) {
+  localStorage.setItem(key, JSON.stringify(data));
+}
+
+function getData(key) {
+  return JSON.parse(localStorage.getItem(key) || "[]");
+}
+
+// LANGUAGE SWITCHING
 function changeLanguage() {
-  currentLanguage =
-    currentLanguage === "en" ? "am" : "en";
+  currentLanguage = currentLanguage === "en" ? "am" : "en";
 
-  document.querySelectorAll(".en").forEach(el => {
-    el.classList.toggle(
-      "hidden",
-      currentLanguage !== "en"
-    );
+  document.querySelectorAll(".en").forEach(element => {
+    element.classList.toggle("hidden", currentLanguage !== "en");
   });
 
-  document.querySelectorAll(".am").forEach(el => {
-    el.classList.toggle(
-      "hidden",
-      currentLanguage !== "am"
-    );
+  document.querySelectorAll(".am").forEach(element => {
+    element.classList.toggle("hidden", currentLanguage !== "am");
   });
+
+  document.documentElement.lang = currentLanguage;
 }
 
-  document.querySelectorAll(".am").forEach(el => {
-    el.classList.toggle(
-      "hidden",
-      currentLanguage !== "am"
-    );
-  });
-}
-
-// Navigation
+// NAVIGATION
 function showSection(sectionId) {
   document.querySelectorAll(".section").forEach(section => {
     section.classList.add("hidden");
-    section.style.display = "none";
   });
 
   const target = document.getElementById(sectionId);
 
   if (target) {
     target.classList.remove("hidden");
-    target.style.display = "block";
-    window.scrollTo(0, 0);
-  } else {
-    console.log("Section not found:", sectionId);
   }
 }
 
-document.addEventListener("DOMContentLoaded", function() {
-  showSection("dashboard");
+// DISPLAY RECORDS
+function displayRecords(key, elementId) {
+  const container = document.getElementById(elementId);
+  if (!container) return;
+
+  const records = getData(key);
+
+  container.replaceChildren();
+
+  records.forEach(record => {
+    const item = document.createElement("div");
+    item.className = "card";
+
+    Object.entries(record).forEach(([name, value]) => {
+      const p = document.createElement("p");
+      p.textContent = name + ": " + value;
+      item.appendChild(p);
+    });
+
+    container.appendChild(item);
+  });
+}
+
+// FLIGHT RECORDS
+document.getElementById("flightForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const flight = {
+    number: document.getElementById("flightNumber").value.trim(),
+    status: document.getElementById("flightStatus").value,
+    date: new Date().toLocaleString()
+  };
+
+  const records = getData("flights");
+  records.push(flight);
+  saveData("flights", records);
+
+  this.reset();
+  displayRecords("flights", "flightRecords");
 });
 
-// Create record display areas
-function createRecordArea(sectionId, areaId) {
-  const section = document.getElementById(sectionId);
+// TECHNICAL FAULT RECORDS
+document.getElementById("faultForm").addEventListener("submit", function(event) {
+  event.preventDefault();
 
-  let area = document.getElementById(areaId);
+  const fault = {
+    aircraft: document.getElementById("aircraftName").value.trim(),
+    description: document.getElementById("faultDescription").value.trim(),
+    date: new Date().toLocaleString()
+  };
 
-  if (!area) {
-    area = document.createElement("div");
-    area.id = areaId;
-    section.appendChild(area);
-  }
+  const records = getData("faults");
+  records.push(fault);
+  saveData("faults", records);
 
-  return area;
-}
+  this.reset();
+  displayRecords("faults", "faultRecords");
+});
 
-// Save flight information
-function saveRecord() {
-  const number = document
-    .getElementById("flightNumber").value.trim();
+// WEATHER RECORDS
+function saveWeather() {
+  const airport = document.getElementById("weatherAirport").value.trim();
+  const description = document.getElementById("weatherDescription").value.trim();
 
-  const status = document
-    .getElementById("flightStatus").value.trim();
-
-  if (!number || !status) {
-    alert("Please enter flight number and status.");
+  if (!airport || !description) {
+    alert("Please enter airport and weather information.");
     return;
   }
 
-  const flights = JSON.parse(
-    localStorage.getItem("aeroguard_flights") || "[]"
-  );
+  const records = getData("weather");
 
-  flights.push({
-    number: number,
-    status: status,
+  records.push({
+    airport,
+    description,
     date: new Date().toLocaleString()
   });
 
-  localStorage.setItem(
-    "aeroguard_flights",
-    JSON.stringify(flights)
-  );
+  saveData("weather", records);
 
-  alert("Flight record saved successfully.");
+  document.getElementById("weatherAirport").value = "";
+  document.getElementById("weatherDescription").value = "";
 
-  document.getElementById("flightNumber").value = "";
-  document.getElementById("flightStatus").value = "";
-
-  displayFlights();
+  displayRecords("weather", "weatherRecords");
 }
 
-// Display saved flights
-function displayFlights() {
-  const area = createRecordArea("flights", "flightRecords");
-
-  const flights = JSON.parse(
-    localStorage.getItem("aeroguard_flights") || "[]"
-  );
-
-  area.innerHTML = `
-    <h3 class="en">Saved Flight Records</h3>
-    <h3 class="am hidden">የተመዘገቡ የበረራ መረጃዎች</h3>
-  `;
-
-  if (flights.length === 0) {
-    area.innerHTML += `
-      <p class="en">No flight records available.</p>
-      <p class="am hidden">ምንም የተመዘገበ በረራ የለም።</p>
-    `;
-    return;
-  }
-
-  flights.forEach(flight => {
-    const item = document.createElement("p");
-    item.textContent =
-      flight.number + " - " + flight.status +
-      " (" + flight.date + ")";
-    area.appendChild(item);
-  });
-}
-// Save technical fault
-function saveFault() {
-  const description = document
-    .getElementById("faultDescription").value.trim();
+// SAFETY RECORDS
+function saveSafety() {
+  const description = document.getElementById("safetyDescription").value.trim();
 
   if (!description) {
-    alert("Please enter fault description.");
+    alert("Please enter a safety report.");
     return;
   }
 
-  const faults = JSON.parse(
-    localStorage.getItem("aeroguard_faults") || "[]"
-  );
+  const records = getData("safety");
 
-  faults.push({
-    description: description,
+  records.push({
+    description,
     date: new Date().toLocaleString()
   });
 
-  localStorage.setItem(
-    "aeroguard_faults",
-    JSON.stringify(faults)
-  );
+  saveData("safety", records);
 
-  alert("Technical fault record saved.");
+  document.getElementById("safetyDescription").value = "";
 
-  document.getElementById("faultDescription").value = "";
-
-  displayFaults();
+  displayRecords("safety", "safetyRecords");
 }
 
-// Display saved faults
-function displayFaults() {
-  const area = createRecordArea("faults", "faultRecords");
-
-  const faults = JSON.parse(
-    localStorage.getItem("aeroguard_faults") || "[]"
-  );
-
-  area.innerHTML = "<h3>Saved Technical Faults</h3>";
-
-  faults.forEach(fault => {
-    const item = document.createElement("p");
-    item.textContent =
-      fault.description + " (" + fault.date + ")";
-    area.appendChild(item);
-  });
-}
-// Load saved information
-document.addEventListener("DOMContentLoaded", function() {
-  displayFlights();
-  displayFaults();
-});
-// Show Dashboard when the website opens
+// INITIALIZATION
 document.addEventListener("DOMContentLoaded", function() {
   showSection("dashboard");
+
+  displayRecords("flights", "flightRecords");
+  displayRecords("faults", "faultRecords");
+  displayRecords("weather", "weatherRecords");
+  displayRecords("safety", "safetyRecords");
 });
-// Navigation System
-function showSection(sectionId) {
-
-  // Hide all sections
-  document.querySelectorAll(".section").forEach(section => {
-    section.classList.add("hidden");
-  });
-
-  // Show selected section
-  const selectedSection = document.getElementById(sectionId);
-
-  if (selectedSection) {
-    selectedSection.classList.remove("hidden");
-    window.scrollTo(0, 0);
-  }
-}
