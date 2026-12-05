@@ -29,7 +29,7 @@ function changeLanguage() {
 }
 
 // NAVIGATION
-function showSection(sectionId) {
+function showSection(sectionId) {alert("Navigation clicked: " + sectionId);
   const sections = document.querySelectorAll(".section");
 
   sections.forEach(section => {
