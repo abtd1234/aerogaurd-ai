@@ -1,3 +1,4 @@
+alert("AeroGuard app.js loaded successfully!");
 /* =====================================
    AeroGuard AI - Application JavaScript
 ===================================== */
