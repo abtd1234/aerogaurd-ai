@@ -1,6 +1,7 @@
 /* =====================================
    AeroGuard AI - Application JavaScript
 ===================================== */
+alert("APP.JS LOADED SUCCESSFULLY");
 
 let currentLanguage = "en";
 
